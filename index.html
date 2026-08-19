@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Espaço</title>
+    <style>
+        /* Estilo Geral */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fce4ec; /* Fundo rosa claro */
+            min-height: 100vh;
+        }
+
+        /* Estilo da tela de bloqueio */
+        #lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            color: #fff;
+        }
+
+        .lock-box {
+            text-align: center;
+            background: #222;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .lock-box h2 {
+            margin-top: 0;
+            font-size: 1.4rem;
+        }
+
+        /* Estilo correto para a foto não achatar */
+        .fernanda-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover; /* Mantém a proporção perfeita */
+            object-position: center;
+            border: 3px solid #e91e63;
+            margin-bottom: 15px;
+            display: inline-block;
+            background-color: #333; /* Fundo reserva caso falhe */
+        }
+
+        input,
+        select {
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-bottom: 15px;
+            width: 85%;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            background: #e91e63;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 85%;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #c2185b;
+        }
+
+        .error-msg {
+            color: #ff6b6b;
+            font-size: 14px;
+            margin-top: 10px;
+            min-height: 20px;
+        }
+
+        /* Conteúdo Principal (Agendamento) */
+        #main-content {
+            display: none;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 20px;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-container h1 {
+            color: #d81b60;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-left: 7.5%;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* Tela de Confirmação Final */
+        #success-screen {
+            display: none;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 20px;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .success-box {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .love-message {
+            font-size: 22px;
+            color: #d81b60;
+            font-weight: bold;
+            line-height: 1.5;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+
+        .details-box {
+            background: #fff0f5;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #e91e63;
+            text-align: left;
+            display: inline-block;
+            width: 85%;
+        }
+
+        .details-box p {
+            margin: 8px 0;
+            color: #333;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tela de Bloqueio -->
+    <div id="lock-screen">
+        <div class="lock-box">
+            <img
+                src="/__l5e/assets-v1/42e1a036-039c-4638-8ee3-06e240b9a206/fernanda.jpeg"
+                alt="Fernanda Tiburcio"
+                class="fernanda-img"
+                id="profile-img"
+            >
+            <h2>Complete a frase:</h2>
+            <p>"A Fernanda Tiburcio é minha... ?"</p>
+            <input type="text" id="answer-input" placeholder="Digite a resposta" autocomplete="off">
+            <br>
+            <button onclick="checkAnswer()">Enviar</button>
+            <p class="error-msg" id="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal: Agendamento -->
+    <div id="main-content">
+        <div class="form-container">
+            <h1>Parabéns, você acertou! 🥰</h1>
+            <p>Escolha os detalhes do nosso próximo encontro:</p>
+
+            <label for="place">Onde vamos?</label>
+            <input type="text" id="place" placeholder="Ex: cinema, restaurante, praia...">
+
+            <label for="date">Qual o dia?</label>
+            <input type="date" id="date">
+
+            <label for="time">Qual o horário?</label>
+            <input type="time" id="time">
+
+            <br>
+            <button onclick="scheduleDate()">Marcar Encontro 📅</button>
+            <p class="error-msg" id="form-error-msg"></p>
+        </div>
+    </div>
+
+    <!-- Tela de Confirmação -->
+    <div id="success-screen">
+        <div class="success-box">
+            <div class="love-message">
+                "Estou muito ansiosa para te conhecer meu amor, gostoso ❤️"
+            </div>
+
+            <div class="details-box">
+                <p>📌 Lugar: <strong id="result-place"></strong></p>
+                <p>📅 Data: <strong id="result-date"></strong></p>
+                <p>⏰ Hora: <strong id="result-time"></strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // === CONFIGURAÇÃO: altere a resposta correta aqui ===
+        const CORRECT_ANSWER = "namorada"; // exemplo: "namorada", "mulher", "futura esposa"
+
+        function normalizeText(text) {
+            return text
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .trim();
+        }
+
+        function checkAnswer() {
+            const input = document.getElementById("answer-input").value;
+            const errorMsg = document.getElementById("error-msg");
+
+            if (normalizeText(input) === normalizeText(CORRECT_ANSWER)) {
+                document.getElementById("lock-screen").style.display = "none";
+                document.getElementById("main-content").style.display = "block";
+                errorMsg.textContent = "";
+            } else {
+                errorMsg.textContent = "Ops, resposta errada. Tenta de novo 💕";
+            }
+        }
+
+        // Permite pressionar Enter no campo de resposta
+        document.getElementById("answer-input").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                checkAnswer();
+            }
+        });
+
+        function scheduleDate() {
+            const place = document.getElementById("place").value.trim();
+            const date = document.getElementById("date").value;
+            const time = document.getElementById("time").value;
+            const formError = document.getElementById("form-error-msg");
+
+            if (!place || !date || !time) {
+                formError.textContent = "Por favor, preencha todos os campos 💕";
+                return;
+            }
+
+            document.getElementById("result-place").textContent = place;
+            document.getElementById("result-date").textContent = new Date(date + "T00:00:00").toLocaleDateString("pt-BR");
+            document.getElementById("result-time").textContent = time;
+
+            document.getElementById("main-content").style.display = "none";
+            document.getElementById("success-screen").style.display = "block";
+            formError.textContent = "";
+        }
+    </script>
+
+</body>
+</html
+
